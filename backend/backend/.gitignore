@@ -1,33 +1,47 @@
-HELP.md
+# Build output
 target/
+*/target/
+
+# Maven wrapper & cache
+.mvn/
 .mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+mvnw
+mvnw.cmd
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# Logs & temp
+*.log
+*.out
+*.tmp
+hs_err_pid*
+replay_pid*
 
-### IntelliJ IDEA ###
-.idea
-*.iws
+# IDEs
+.idea/
 *.iml
 *.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.sts4-cache
+.springBeans
 
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
 build/
-!**/src/main/**/build/
-!**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Spring (local-only configs you don't want in git)
+application-local.yml
+application-*.local.yml
+
+# Misc
+HELP.md
