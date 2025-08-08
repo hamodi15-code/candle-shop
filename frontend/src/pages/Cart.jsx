@@ -1,72 +1,76 @@
 import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 
-/** Cart page with line items and totals. */
+/** Cart page using Bootstrap table and external SCSS (no inline styles). */
 export default function Cart() {
   const { items, updateQty, removeItem, totals } = useCart();
 
   if (!items.length) {
     return (
-      <div>
+      <div className="text-center py-5">
         <h2>Your cart is empty</h2>
-        <Link to="/">Go to catalog</Link>
+        <Link to="/" className="btn btn-outline-primary mt-2">Go to catalog</Link>
       </div>
     );
   }
 
   return (
-    <div>
-      <h2>Cart</h2>
-      <div style={{ display: "grid", gap: 12 }}>
-        {items.map((x) => (
-          <div
-            key={x.productId + x.variantId}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "80px 1fr 160px 100px 80px",
-              gap: 12,
-              alignItems: "center",
-              borderBottom: "1px solid #eee",
-              paddingBottom: 8,
-            }}
-          >
-            <img
-              src={x.image}
-              alt={x.title}
-              style={{
-                width: 80,
-                height: 80,
-                objectFit: "cover",
-                borderRadius: 6,
-              }}
-            />
-            <div>
-              <div style={{ fontWeight: 600 }}>{x.title}</div>
-              <div style={{ opacity: 0.7, fontSize: 13 }}>{x.variantLabel}</div>
-            </div>
-            <div>{x.price} ₪</div>
-            <input
-              type="number"
-              min={1}
-              value={x.qty}
-              onChange={(e) =>
-                updateQty(x.productId, x.variantId, Number(e.target.value))
-              }
-            />
-            <button onClick={() => removeItem(x.productId, x.variantId)}>
-              Remove
-            </button>
-          </div>
-        ))}
+    <div className="cart-page">
+      <h2 className="mb-3">Cart</h2>
+
+      <div className="table-responsive">
+        <table className="table align-middle">
+          <thead>
+            <tr>
+              <th className="col-img">Image</th>
+              <th>Product</th>
+              <th className="col-price">Price</th>
+              <th className="col-qty">Qty</th>
+              <th className="col-total">Total</th>
+              <th className="col-actions"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((x) => (
+              <tr key={x.productId + x.variantId}>
+                <td>
+                  <img src={x.image} alt={x.title} className="cart-img"/>
+                </td>
+                <td>
+                  <div className="fw-semibold">{x.title}</div>
+                  <div className="text-muted small">{x.variantLabel}</div>
+                </td>
+                <td>{x.price} ₪</td>
+                <td>
+                  <input
+                    type="number"
+                    min={1}
+                    className="form-control cart-qty"
+                    value={x.qty}
+                    onChange={(e) =>
+                      updateQty(x.productId, x.variantId, Number(e.target.value))
+                    }
+                  />
+                </td>
+                <td className="fw-semibold">{x.price * x.qty} ₪</td>
+                <td>
+                  <button
+                    className="btn btn-sm btn-outline-danger"
+                    onClick={() => removeItem(x.productId, x.variantId)}
+                  >
+                    Remove
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
-      <div style={{ textAlign: "right", marginTop: 16, fontWeight: 700 }}>
-        Subtotal: {totals.subtotal} ₪
-      </div>
-
-      <div style={{ textAlign: "right", marginTop: 12 }}>
-        <Link to="/">Continue shopping</Link>
-        {/* Checkout page will be added next */}
+      <div className="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center mt-3">
+        <Link to="/" className="btn btn-outline-secondary">Continue shopping</Link>
+        <div className="h5 mb-0">Subtotal: {totals.subtotal} ₪</div>
+        <Link to="/checkout" className="btn btn-primary">Checkout</Link>
       </div>
     </div>
   );

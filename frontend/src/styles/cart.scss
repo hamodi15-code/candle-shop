@@ -1,0 +1,18 @@
+/* Cart page styles (widths + image + helpers) */
+.cart-page .table th.col-img   { width: 90px; }
+.cart-page .table th.col-price { width: 120px; }
+.cart-page .table th.col-qty   { width: 140px; }
+.cart-page .table th.col-total { width: 120px; }
+.cart-page .table th.col-actions { width: 100px; }
+
+/* Product thumbnail */
+.cart-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: .5rem;
+  background: #f8f9fa;
+}
+
+/* Narrow number input nicely */
+.cart-qty { max-width: 110px; }

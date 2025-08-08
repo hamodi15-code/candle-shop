@@ -1,0 +1,6 @@
+/* Catalog page */
+.catalog-page .card { border-radius: .75rem; }
+
+/* Product card hover (reuses helper from product card if יש) */
+.catalog-grid .product-card .card-img-top { transition: transform .2s ease; }
+.catalog-grid .product-card:hover .card-img-top { transform: scale(1.03); }
