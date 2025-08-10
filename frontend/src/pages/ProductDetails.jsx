@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getProductBySlug } from "../api/mockApi";
 import { useCart } from "../context/CartContext";
-
+import "../styles/pages/ProductDetails.css";
 /** Product details with responsive layout, Bootstrap form controls, and external SCSS. */
 export default function ProductDetails() {
   const { slug } = useParams();
@@ -22,8 +22,7 @@ export default function ProductDetails() {
 
   const activeVariant = product.variants?.find((v) => v.id === variantId);
   const price = activeVariant?.price ?? product.price;
-  const img =
-    product.images?.[0] || "https://placehold.co/800x500?text=Candle";
+  const img = product.images?.[0] || "https://placehold.co/800x500?text=Candle";
 
   const handleAdd = () => {
     addItem({

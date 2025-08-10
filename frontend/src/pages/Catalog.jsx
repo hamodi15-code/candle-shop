@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import { listCategories, listProducts } from "../api/mockApi";
+import "../styles/pages/Catalog.css";
 
 /** Catalog page with search, category filter, and sort (Bootstrap + external SCSS). */
 export default function Catalog() {
@@ -10,7 +11,9 @@ export default function Catalog() {
   const [categoryId, setCategoryId] = useState("");
   const [sort, setSort] = useState("title-asc");
 
-  useEffect(() => { listCategories().then(setCats); }, []);
+  useEffect(() => {
+    listCategories().then(setCats);
+  }, []);
   useEffect(() => {
     listProducts({ q, categoryId: categoryId || "", sort }).then(setProducts);
   }, [q, categoryId, sort]);
@@ -37,7 +40,9 @@ export default function Catalog() {
               >
                 <option value="">All categories</option>
                 {cats.map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
                 ))}
               </select>
             </div>

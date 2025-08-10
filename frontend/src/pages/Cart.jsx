@@ -1,5 +1,6 @@
 import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
+import "../styles/pages/Cart.css";
 
 /** Cart page using Bootstrap table and external SCSS (no inline styles). */
 export default function Cart() {
@@ -9,7 +10,9 @@ export default function Cart() {
     return (
       <div className="text-center py-5">
         <h2>Your cart is empty</h2>
-        <Link to="/" className="btn btn-outline-primary mt-2">Go to catalog</Link>
+        <Link to="/" className="btn btn-outline-primary mt-2">
+          Go to catalog
+        </Link>
       </div>
     );
   }
@@ -34,7 +37,7 @@ export default function Cart() {
             {items.map((x) => (
               <tr key={x.productId + x.variantId}>
                 <td>
-                  <img src={x.image} alt={x.title} className="cart-img"/>
+                  <img src={x.image} alt={x.title} className="cart-img" />
                 </td>
                 <td>
                   <div className="fw-semibold">{x.title}</div>
@@ -48,7 +51,11 @@ export default function Cart() {
                     className="form-control cart-qty"
                     value={x.qty}
                     onChange={(e) =>
-                      updateQty(x.productId, x.variantId, Number(e.target.value))
+                      updateQty(
+                        x.productId,
+                        x.variantId,
+                        Number(e.target.value)
+                      )
                     }
                   />
                 </td>
@@ -68,9 +75,13 @@ export default function Cart() {
       </div>
 
       <div className="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center mt-3">
-        <Link to="/" className="btn btn-outline-secondary">Continue shopping</Link>
+        <Link to="/" className="btn btn-outline-secondary">
+          Continue shopping
+        </Link>
         <div className="h5 mb-0">Subtotal: {totals.subtotal} ₪</div>
-        <Link to="/checkout" className="btn btn-primary">Checkout</Link>
+        <Link to="/checkout" className="btn btn-primary">
+          Checkout
+        </Link>
       </div>
     </div>
   );
