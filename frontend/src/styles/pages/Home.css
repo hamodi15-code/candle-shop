@@ -1,0 +1,15 @@
+.hero .hero-img {
+  height: 48vh;
+  min-height: 320px;
+  max-height: 560px;
+  object-fit: cover;
+}
+.hero .carousel-caption {
+  bottom: 12%;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.feature-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+

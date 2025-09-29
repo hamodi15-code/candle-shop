@@ -10,7 +10,7 @@ export default function Cart() {
     return (
       <div className="text-center py-5">
         <h2>Your cart is empty</h2>
-        <Link to="/" className="btn btn-outline-primary mt-2">
+        <Link to="/Catalog" className="btn btn-outline-primary mt-2">
           Go to catalog
         </Link>
       </div>

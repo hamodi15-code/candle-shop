@@ -1,7 +1,7 @@
-/* Fallbacks in case globals are missing */
+/* ===== Design tokens (tweak to your final palette) ===== */
 :root {
-  --bg-white: #f09ca2;
-  --box-shadow: #f3f3e7;
+  --bg-white: #a6c1a9;
+  --box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06), 0 1px 0 rgba(0, 0, 0, 0.03);
   --primary: #b2c4cb;
   --text-primary: #17313e;
   --text-secondary: #415e72;
@@ -9,18 +9,25 @@
   --border-color: #f3f3e7;
 }
 
-/* Base navbar container */
+/* ===== Navbar base ===== */
 .navbar.sticky-top {
   background-color: var(--bg-white) !important;
   box-shadow: var(--box-shadow);
-  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
   backdrop-filter: saturate(180%) blur(8px);
+}
+.navbar {
+  min-height: 64px;
+}
+.navbar .container {
+  position: relative;
 }
 
 /* Brand */
 .navbar .navbar-brand {
-  display: flex;
+  display: inline-flex; /* keep logo + text on one line */
   align-items: center;
+  gap: 0.5rem; /* spacing between logo and text */
   font-weight: 700;
   letter-spacing: 0.2px;
   color: var(--text-primary);
@@ -31,25 +38,43 @@
   opacity: 0.85;
 }
 
-/* Nav list */
+/* Logo sizing (responsive) */
+.navbar .brand-logo {
+  display: block;
+  height: 40px; /* default size */
+  width: auto; /* preserve aspect ratio */
+  object-fit: contain;
+}
+@media (max-width: 576px) {
+  .navbar .brand-logo {
+    height: 32px;
+  }
+} /* small phones */
+@media (min-width: 1200px) {
+  .navbar .brand-logo {
+    height: 48px;
+  }
+} /* large screens */
+
+/* Nav list and links */
 .navbar .navbar-nav {
   align-items: center;
-  gap: 0.25rem; /* extra breathing room on lg */
+  gap: 0.25rem;
 }
 
-/* Links */
 .navbar .nav-link {
   font-weight: 500;
   color: var(--text-secondary);
   border-radius: var(--border-radius);
   padding: 0.5rem 0.75rem;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s, background-color 0.2s;
+  text-align: left;
 }
 .navbar .nav-link:hover {
   color: var(--text-primary);
-  /* subtle primary tint (fallback to rgba) */
-  background-color: rgba(9, 53, 248, 0.06);
+  background-color: rgba(23, 49, 62, 0.06);
 }
+
 .navbar .nav-link.active {
   color: var(--text-primary);
   position: relative;
@@ -65,12 +90,12 @@
   border-radius: 2px;
 }
 
-/* Cart badge aligns nicely with text */
+/* Cart badge alignment */
 .navbar .badge {
   vertical-align: middle;
 }
 
-/* Toggler */
+/* Toggler styles */
 .navbar .navbar-toggler {
   border-color: rgba(0, 0, 0, 0.12);
   padding: 0.375rem 0.5rem;
@@ -80,25 +105,40 @@
   box-shadow: 0 0 0 0.15rem rgba(67, 97, 238, 0.25);
 }
 
-/* Mobile collapse panel */
+/* ===== Mobile (push-down behavior) ===== */
 @media (max-width: 991.98px) {
+  /* Keep Bootstrap's collapse mechanics; only add cosmetics when open */
   #mainNav.collapse.show,
   #mainNav.collapsing {
-    background-color: var(--bg-white);
-    padding: 0.5rem;
+    position: static;
+    background: var(--bg-white);
+    padding: 0.5rem 0;
     border-top: 1px solid var(--border-color);
-    box-shadow: var(--box-shadow);
+    box-shadow: none;
+    z-index: 1;
+  }
+
+  /* Stack links full width with comfortable tap targets */
+  .navbar .navbar-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
   }
   .navbar .nav-link {
-    padding: 0.75rem 1rem;
     width: 100%;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Prefer subtle background highlight on mobile (no underline bar) */
+  .navbar .nav-link.active::after {
+    display: none;
+  }
+  .navbar .nav-link.active {
+    background: rgba(23, 49, 62, 0.08);
   }
 }
 
-/* Optional: hide auth buttons on small screens already via d-none d-lg-block
-   If you decide to show them, you can tweak spacing here. */
-
-/* SR only helper (if you need it anywhere) */
+/* Screen-reader only helper */
 .sr-only {
   position: absolute;
   width: 1px;
