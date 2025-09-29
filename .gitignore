@@ -2,6 +2,11 @@
 .DS_Store
 Thumbs.db
 
+# Java / Backend
+backend/**/target
+backend/**/.idea
+backend/**/*.iml
+
 # Environment files
 .env
 *.env
@@ -11,3 +16,4 @@ Thumbs.db
 
 # Docker
 **/docker-data
+NiceShop/

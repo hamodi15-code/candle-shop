@@ -1,20 +1,8 @@
-version: '3.8'
-
 services:
-  backend:
-    build: ./backend
-    ports:
-      - "8080:8080"
-    depends_on:
-      - db
-
-  frontend:
-    build: ./frontend
-    ports:
-      - "3000:80"
-
   db:
     image: postgres:15
+    container_name: candleshop_db
+    restart: unless-stopped
     environment:
       POSTGRES_USER: candles
       POSTGRES_PASSWORD: candles
@@ -23,6 +11,36 @@ services:
       - "5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U candles -d candleshop"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend/backend
+    container_name: candleshop_backend
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: container
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/candleshop
+      SPRING_DATASOURCE_USERNAME: candles
+      SPRING_DATASOURCE_PASSWORD: candles
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_FLYWAY_ENABLED: "true"
+      SPRING_FLYWAY_LOCATIONS: classpath:db/migration
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: candleshop_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
 
 volumes:
   db-data:
